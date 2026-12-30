@@ -7,6 +7,8 @@ class CubeFreePlay extends StatefulWidget {
 
   final String title;
 
+  
+
   @override
   State<CubeFreePlay> createState() => _CubeFreePlayState();
 }
@@ -15,7 +17,14 @@ class _CubeFreePlayState extends State<CubeFreePlay> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Cube Simulator')));
+      appBar: AppBar(title: const Text('2x2 Freeplay')),
+      body: Center(
+        child: ElevatedButton(
+        onPressed: () {
+          Navigator.pop(context);
+        }, 
+        child: const Text('Main Menu'))
+      )
+    );
   }
 }
