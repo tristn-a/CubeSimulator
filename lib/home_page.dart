@@ -28,82 +28,186 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> {
-
   final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      key: _scaffoldKey,
-      appBar: AppBar(
-        centerTitle: true,
-        title: Text(widget.title),
-        automaticallyImplyLeading: false,
-        actions: [
-          IconButton(
+    return Container(
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [
+            Theme.of(context).colorScheme.primary,
+            Theme.of(context).colorScheme.secondary,
+          ],
+        ),
+      ),
+      child: Scaffold(
+        backgroundColor: Colors
+            .transparent, //if not transparent, defaults to white, covering above containers background gradient colors
+        key: _scaffoldKey,
+        appBar: AppBar(
+          backgroundColor: Theme.of(context).colorScheme.onPrimary,
+          bottom: PreferredSize(
+            preferredSize: const Size.fromHeight(4),
+            child: Container(color: Color.fromARGB(255, 114, 114, 114), height: (2)),
+          ),
+          centerTitle: true,
+          title: Text(
+            widget.title,
+            style: TextStyle(fontSize: 60, fontWeight: FontWeight.bold),
+          ),
+          automaticallyImplyLeading: false,
+          actions: [
+            IconButton(
               icon: const Icon(Icons.settings),
               onPressed: () {
                 _scaffoldKey.currentState!.openEndDrawer();
               },
             ),
-        ],
-      ),
-      endDrawer: Drawer(
-        child: ListView(
-          padding: EdgeInsets.zero,
-          children: [
-            DrawerHeader(
-              decoration: BoxDecoration(color: Colors.blue),
-              child: Text('Settings'),
-            ),
-            ListTile(title: const Text('settings 1'), onTap: () {}),
-            ListTile(title: const Text('settings 2'), onTap: () {}),
           ],
         ),
-      ),
-      //Settings button took like 2-3 hours.
-      //Used these videos (and multiple forums, but these were the biggest helps):
-      //https://www.youtube.com/watch?v=WOvj84xq_fc&list=LL
-      //https://www.youtube.com/watch?v=VObIUc5MeBY
+        endDrawer: Drawer(
+          child: ListView(
+            padding: EdgeInsets.only(top: 22, left: 10),
+            children: [
+              ListTile(
+                title: const Text(
+                  'Settings',
+                  style: TextStyle(fontSize: 46, fontWeight: FontWeight.bold),
+                ),
+              ),
+              Divider(
+                color: const Color.fromARGB(255, 114, 114, 114),
+                height: 0,
+                thickness: 1.7,
+                indent: 20,
+                endIndent: 20,
+              ),
 
-      body: Center(
-        child: Column(
-          children: [
-            Container(
-              padding: EdgeInsets.all(20),
-              child: Align(
-                alignment: Alignment.centerLeft,
-                child: Text(
-                  'hello world title',
-                  style: TextStyle(
-                    fontSize: 24,
-                    //fontStyle: ,
-                    //color: ,
-                    //decoration: ,
+
+              SizedBox(height: 40),
+
+              ListTile(
+                title: const Text(
+                  'Notifications',
+                  style: TextStyle(fontSize: 43, fontWeight: FontWeight.bold),
+                ),
+                onTap: () {},
+              ),
+              Divider(
+                color: const Color.fromARGB(255, 114, 114, 114),
+                height: 0,
+                thickness: 1.7,
+                indent: 20,
+                endIndent: 80,
+              ),
+              Title(color: Colors.black, child: Text('notifications preference settings here', style: TextStyle(fontSize: 20))),
+
+              SizedBox(height: 40),
+
+              ListTile(
+                title: const Text(
+                  'Appearance',
+                  style: TextStyle(fontSize: 43, fontWeight: FontWeight.bold),
+                ),
+                onTap: () {},
+              ),
+              Divider(
+                color: const Color.fromARGB(255, 114, 114, 114),
+                height: 0,
+                thickness: 1.7,
+                indent: 15,
+                endIndent: 80,
+              ),
+              Title(color: Colors.black, child: Text('Light mode dark mode preference settings here', style: TextStyle(fontSize: 20))),
+              
+            ],
+          ),
+        ),
+
+        //Settings button took like 2-3 hours.
+        //Used these videos (and multiple forums, but these were the biggest helps):
+        //https://www.youtube.com/watch?v=WOvj84xq_fc&list=LL
+        //https://www.youtube.com/watch?v=VObIUc5MeBY
+        body: Center(
+          child: Column(
+            children: [
+              Container(
+                padding: EdgeInsets.only(top: 20, left: 20),
+                child: Align(
+                  alignment: Alignment.centerLeft,
+                  child: Text(
+                    'Cube Freeplay',
+                    style: TextStyle(
+                      fontSize: 45,
+                      fontWeight: FontWeight.w500,
+                      //fontStyle: ,
+                      //color: ,
+                      //decoration: ,
+                    ),
                   ),
                 ),
               ),
-            ),
 
-            //TO DO, add thin line between title and buttons (for style/seperation)
-            //TO DO, add actual color to everything, and add proper style to buttons
+              Divider(
+                color: const Color.fromARGB(255, 114, 114, 114),
+                thickness: 1.7,
+                indent: 75,
+                endIndent: 75,
+              ),
 
-            TextButton(
-              style: TextButton.styleFrom(
-                textStyle: const TextStyle(fontSize: 20),
+              SizedBox(height: 20),
+
+              //2x2 Cube Free play button
+              SizedBox(
+                width: MediaQuery.of(context).size.width * 0.65,
+                child: ElevatedButton(
+                  onPressed: null,
+                  child: const Text('2x2 Cube', style: TextStyle(fontSize: 35)),
+                ),
               ),
-              onPressed: null,
-              child: const Text('hello world'),
-            ),
-            const SizedBox(height: 20),
-            TextButton(
-              style: TextButton.styleFrom(
-                textStyle: const TextStyle(fontSize: 20),
+
+              SizedBox(height: 45),
+
+              //2x2 Cube tutorial title
+              Container(
+                padding: EdgeInsets.only(top: 20, left: 20),
+                child: Align(
+                  alignment: Alignment.centerLeft,
+                  child: Text(
+                    'Cube Tutorials',
+                    style: TextStyle(
+                      fontSize: 45,
+                      fontWeight: FontWeight.w500,
+                      //fontStyle: ,
+                      //color: ,
+                      //decoration: ,
+                    ),
+                  ),
+                ),
               ),
-              onPressed: null,
-              child: const Text('hello other world'),
-            ),
-          ],
+
+              Divider(
+                color: const Color.fromARGB(255, 114, 114, 114),
+                thickness: 1.7,
+                indent: 75,
+                endIndent: 75,
+              ),
+
+              SizedBox(height: 20),
+
+              //2x2 Cube Tutorial button
+              SizedBox(
+                width: MediaQuery.of(context).size.width * 0.65,
+                child: ElevatedButton(
+                  onPressed: () {},
+                  child: const Text('2x2 Cube', style: TextStyle(fontSize: 35)),
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );
